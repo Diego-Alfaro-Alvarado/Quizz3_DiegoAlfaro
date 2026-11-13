@@ -69,7 +69,7 @@ class GrupoTest extends TestCase
             $grupo->matricular($estudiante);
         }
 
-        $grupo->registrarNota($estudiantes[0], 85.5);
+        $grupo->registrarNota($estudiantes[0], 8.5);
 
         $grupo = Grupo::with(['curso', 'docentes', 'estudiantes.consejero'])->find($grupo->id);
 
@@ -90,7 +90,7 @@ class GrupoTest extends TestCase
 
         $matriculado = $grupo->estudiantes->firstWhere('carne', 'C00001');
         $this->assertInstanceOf(EstudianteMatriculado::class, $matriculado->pivot);
-        $this->assertEquals(85.5, $matriculado->pivot->nota);
+        $this->assertEquals(8.5, $matriculado->pivot->nota);
 
         $this->assertSame('Ana', $matriculado->consejero->nombre_empleado);
     }
