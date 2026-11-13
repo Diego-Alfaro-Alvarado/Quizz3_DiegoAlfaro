@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use DomainException;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -10,6 +11,8 @@ use InvalidArgumentException;
 
 class Grupo extends Model
 {
+    use HasFactory;
+
     public const MIN_DOCENTES = 1;
     public const MAX_DOCENTES = 2;
     public const MIN_ESTUDIANTES = 15;
@@ -73,17 +76,14 @@ class Grupo extends Model
 
     public function puedeAbrirse(): bool
     {
-        $docentes = $this->docentes()->count();
-
-        return $docentes >= self::MIN_DOCENTES
-            && $docentes <= self::MAX_DOCENTES
+        return $this->docentes()->count() >= self::MIN_DOCENTES
             && $this->estudiantes()->count() >= self::MIN_ESTUDIANTES;
     }
 
     public function abrir(): void
     {
         if (! $this->puedeAbrirse()) {
-            throw new DomainException('El grupo necesita de 1 a 2 docentes y al menos 15 estudiantes para abrirse.');
+            throw new DomainException('El grupo necesita al menos 1 docente y 15 estudiantes para abrirse.');
         }
 
         $this->update(['abierto' => true]);
